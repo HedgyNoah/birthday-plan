@@ -1,0 +1,6 @@
+/* All styles have been moved into index.html inside a <style type="text/tailwindcss"> tag.
+  
+  This is required for the Tailwind CDN (the <script> tag) to find and 
+  process the custom @apply rules. An external .css file will not be
+  processed by the CDN, which is why the styles were broken.
+*/

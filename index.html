@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, My Love!</title>
+
+    <!-- Google Font Import for Handwritten Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 
+      FIX: Merged all styles into ONE <style> tag.
+      All custom classes MUST be in the same tag as the @apply rules.
+    -->
+    <style type="text/tailwindcss">
+      /* Handwritten Font Class */
+      .font-handwritten {
+        font-family: 'Dancing Script', cursive;
+      }
+      /* Custom scrollbar for popups */
+      .popup-content::-webkit-scrollbar {
+        width: 8px;
+      }
+      .popup-content::-webkit-scrollbar-track {
+        @apply bg-pink-200;
+        border-radius: 10px;
+      }
+      .popup-content::-webkit-scrollbar-thumb {
+        @apply bg-pink-500;
+        border-radius: 10px;
+      }
+      .popup-content::-webkit-scrollbar-thumb:hover {
+        @apply bg-pink-600;
+      }
+
+      /* Base Keypad Button Style */
+      .keypad-button {
+        @apply text-pink-800 font-bold rounded-full shadow-lg transition-all transform hover:scale-105 active:shadow-md;
+        @apply active:border-b-0 active:translate-y-1;
+        aspect-ratio: 1 / 1;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem; /* 24px */
+      }
+
+      /* NEW: Specific overrides for elongated buttons */
+      .keypad-button.elongated-v {
+        aspect-ratio: auto;
+        @apply rounded-3xl; /* Less rounded than full */
+      }
+      .keypad-button.elongated-h {
+        aspect-ratio: auto;
+        @apply rounded-3xl;
+      }
+
+      /* Keypad Button Colors */
+      .btn-pink-light {
+        @apply bg-pink-200 border-b-4 border-pink-400 active:bg-pink-300;
+      }
+      .btn-pink-medium {
+        @apply bg-pink-300 border-b-4 border-pink-500 active:bg-pink-400;
+      }
+      .btn-cream {
+        @apply bg-yellow-100 border-b-4 border-yellow-300 active:bg-yellow-200;
+      }
+      .btn-lavender {
+        @apply bg-purple-200 border-b-4 border-purple-400 active:bg-purple-300;
+      }
+
+      /* UPDATED: Reduce font size for action buttons */
+      .keypad-button.action-btn {
+        @apply text-lg; /* 1.125rem - smaller than the 1.5rem default */
+      }
+
+      /* Action button styles */
+      .keypad-button.action-btn.btn-cream {
+        @apply text-yellow-800;
+      }
+      .keypad-button.action-btn.btn-lavender {
+        @apply text-purple-800;
+      }
+      .keypad-button.action-btn.btn-pink-light {
+        @apply text-pink-800;
+      }
+      .keypad-button.action-btn:hover {
+        @apply brightness-105;
+      }
+
+      /* Basic fade in/out for screens and popups */
+      .fade-out {
+        opacity: 0;
+        transition: opacity 0.5s ease-out;
+        pointer-events: none;
+      }
+      .fade-in {
+        opacity: 1;
+        transition: opacity 0.5s ease-in;
+        pointer-events: auto;
+      }
+
+      .hidden-screen {
+        display: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-pink-50 min-h-screen flex flex-col items-center justify-center font-sans text-pink-900 relative overflow-hidden p-4"
+  >
+    <!-- Screen 1: Password Lock -->
+    <div
+      id="screen1"
+      class="absolute inset-0 flex flex-col items-center justify-center p-4 fade-in"
+    >
+      <div
+        class="bg-white rounded-3xl shadow-xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden"
+      >
+        <div class="w-full md:w-1/2">
+          <img
+            src="./assets/IMG_5448.JPG"
+            alt="Us"
+            class="w-full h-64 md:h-full object-cover"
+          />
+        </div>
+
+        <div
+          class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center text-center"
+        >
+          <h1 class="text-3xl md:text-4xl font-extrabold mb-8 text-pink-700">
+            Since when did we start dating?
+          </h1>
+
+          <!-- FIX: Corrected 'type:' to 'type=' -->
+          <input
+            type="text"
+            id="password-display"
+            class="w-full text-center bg-pink-100 border-2 border-pink-300 rounded-xl p-4 text-3xl font-mono tracking-widest mb-6 text-pink-800 focus:outline-none focus:ring-2 focus:ring-pink-400"
+            readonly
+            value="----"
+            maxlength="4"
+          />
+          <p id="error-message" class="text-red-500 mb-4 h-6"></p>
+
+          <!-- UPDATED: Grid layout changed to 4 columns to match image shapes -->
+          <div
+            id="keypad"
+            class="grid grid-cols-4 gap-3 md:gap-4 mx-auto"
+            style="max-width: 300px"
+          >
+            <!-- Row 1 -->
+            <button class="keypad-button btn-pink-light" data-key="7">7</button>
+            <button class="keypad-button btn-lavender" data-key="8">8</button>
+            <button class="keypad-button btn-pink-medium" data-key="9">
+              9
+            </button>
+            <button
+              class="keypad-button action-btn btn-pink-light"
+              data-key="clear"
+            >
+              Clear
+            </button>
+
+            <!-- Row 2 -->
+            <button class="keypad-button btn-cream" data-key="4">4</button>
+            <button class="keypad-button btn-pink-light" data-key="5">5</button>
+            <button class="keypad-button btn-pink-medium" data-key="6">
+              6
+            </button>
+            <button
+              class="keypad-button action-btn btn-cream elongated-v row-span-2"
+              data-key="enter"
+            >
+              Enter
+            </button>
+
+            <!-- Row 3 -->
+            <button class="keypad-button btn-pink-medium" data-key="1">
+              1
+            </button>
+            <button class="keypad-button btn-lavender" data-key="2">2</button>
+            <button class="keypad-button btn-pink-light" data-key="3">3</button>
+            <!-- Enter spans here -->
+
+            <!-- Row 4 -->
+            <button
+              class="keypad-button btn-lavender elongated-h col-span-3"
+              data-key="0"
+            >
+              0
+            </button>
+            <!-- 0 spans 3 cols -->
+            <!-- Enter spans here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Main Content -->
+    <div
+      id="screen2"
+      class="absolute inset-0 flex flex-col items-center justify-center p-4 fade-out hidden-screen"
+    >
+      <div
+        class="bg-white p-6 md:p-8 rounded-3xl shadow-xl max-w-2xl w-full text-center"
+      >
+        <h1 class="text-3xl md:text-4xl font-extrabold mb-6 text-pink-700">
+          Happy Birthday, my baby! 🥰
+        </h1>
+
+        <img
+          src="./assets/IMG_0213.JPG"
+          alt="Birthday"
+          class="w-full h-48 md:h-64 object-cover rounded-2xl shadow-lg my-6"
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          <button
+            id="btn-about-you"
+            class="bg-pink-400 text-white py-3 md:py-4 px-6 rounded-xl text-lg md:text-xl font-semibold hover:bg-pink-500 transition shadow-lg"
+          >
+            About you
+          </button>
+          <button
+            id="btn-to-you"
+            class="bg-pink-400 text-white py-3 md:py-4 px-6 rounded-xl text-lg md:text-xl font-semibold hover:bg-pink-500 transition shadow-lg"
+          >
+            To you
+          </button>
+          <button
+            id="btn-would-you"
+            class="bg-pink-400 text-white py-3 md:py-4 px-6 rounded-xl text-lg md:text-xl font-semibold hover:bg-pink-500 transition shadow-lg"
+          >
+            Would you
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pop-up Overlay (shared for all popups) -->
+    <div
+      id="popup-overlay"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden"
+    >
+      <div
+        id="popup-box"
+        class="bg-white p-6 rounded-2xl shadow-2xl max-w-3xl w-full relative transform scale-95 opacity-0 transition-all duration-300 ease-out"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="popup-title"
+      >
+        <button
+          id="close-popup-btn"
+          class="absolute top-4 right-4 text-pink-400 hover:text-pink-600 text-3xl font-bold"
+        >
+          &times;
+        </button>
+
+        <div
+          id="popup-content"
+          class="popup-content max-h-[80vh] overflow-y-auto pr-2"
+        >
+          <!-- Content injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Link to our JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
