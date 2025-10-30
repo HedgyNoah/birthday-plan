@@ -15,10 +15,6 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- 
-      FIX: Merged all styles into ONE <style> tag.
-      All custom classes MUST be in the same tag as the @apply rules.
-    -->
     <style type="text/tailwindcss">
       /* Handwritten Font Class */
       .font-handwritten {
@@ -115,13 +111,17 @@
   <body
     class="bg-pink-50 min-h-screen flex flex-col items-center justify-center font-sans text-pink-900 relative overflow-hidden p-4"
   >
-    <!-- Screen 1: Password Lock -->
+    <!-- 
+      Screen 1: Password Lock 
+      FIX: Removed justify-center, added overflow-y-auto and md:justify-center
+    -->
     <div
       id="screen1"
-      class="absolute inset-0 flex flex-col items-center justify-center p-4 fade-in"
+      class="absolute inset-0 flex flex-col items-center md:justify-center p-4 fade-in overflow-y-auto"
     >
+      <!-- Added a wrapper for margin-top on mobile -->
       <div
-        class="bg-white rounded-3xl shadow-xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden"
+        class="bg-white rounded-3xl shadow-xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden my-auto md:my-0"
       >
         <div class="w-full md:w-1/2">
           <img
@@ -138,7 +138,6 @@
             Since when did we start dating?
           </h1>
 
-          <!-- FIX: Corrected 'type:' to 'type=' -->
           <input
             type="text"
             id="password-display"
@@ -149,7 +148,6 @@
           />
           <p id="error-message" class="text-red-500 mb-4 h-6"></p>
 
-          <!-- UPDATED: Grid layout changed to 4 columns to match image shapes -->
           <div
             id="keypad"
             class="grid grid-cols-4 gap-3 md:gap-4 mx-auto"
