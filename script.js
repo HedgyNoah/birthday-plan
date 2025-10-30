@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <img src="./assets/netflix.jpg" alt="Date step 5" class="card-image w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover">
                     <div class="flex-grow">
                         <h3 class="font-bold text-lg md:text-xl text-pink-700 mb-1">Night time!</h3>
-                        <p class->"text-pink-800 text-sm md:text-base">We can either go driving around together and enjoy the fall breeze, or have a movie night! Your choice, honey!</p>
+                        <p class="text-pink-800 text-sm md:text-base">We can either go driving around together and enjoy the fall breeze, or have a movie night! Your choice, honey!</p>
                     </div>
                 </div>
             </div>
