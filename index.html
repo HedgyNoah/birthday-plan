@@ -108,20 +108,22 @@
       }
     </style>
   </head>
-  <body
-    class="bg-pink-50 min-h-screen flex flex-col items-center justify-center font-sans text-pink-900 relative overflow-hidden p-4"
-  >
+  <!-- 
+  FIX: Set explicit h-screen and overflow-hidden on body. 
+  Removed flex, justify-center, and p-4.
+-->
+  <body class="bg-pink-50 h-screen font-sans text-pink-900 relative">
     <!-- 
       Screen 1: Password Lock 
-      FIX: Removed justify-center, added overflow-y-auto and md:justify-center
+      FIX: Changed padding to p-4 md:p-8
     -->
     <div
       id="screen1"
-      class="absolute inset-0 flex flex-col items-center md:justify-center p-4 fade-in overflow-y-auto"
+      class="absolute inset-0 flex flex-col items-center p-4 md:p-8 fade-in overflow-y-auto"
     >
-      <!-- Added a wrapper for margin-top on mobile -->
+      <!-- FIX: Added flex-grow-0 to prevent card from shrinking/growing weirdly -->
       <div
-        class="bg-white rounded-3xl shadow-xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden my-auto md:my-0"
+        class="bg-white rounded-3xl shadow-xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden flex-grow-0"
       >
         <div class="w-full md:w-1/2">
           <img
@@ -201,13 +203,17 @@
       </div>
     </div>
 
-    <!-- Screen 2: Main Content -->
+    <!-- 
+      Screen 2: Main Content 
+      FIX: Changed padding to p-4 md:p-8
+    -->
     <div
       id="screen2"
-      class="absolute inset-0 flex flex-col items-center justify-center p-4 fade-out hidden-screen"
+      class="absolute inset-0 flex flex-col items-center p-4 md:p-8 fade-out hidden-screen overflow-y-auto"
     >
+      <!-- FIX: Added flex-grow-0 -->
       <div
-        class="bg-white p-6 md:p-8 rounded-3xl shadow-xl max-w-2xl w-full text-center"
+        class="bg-white p-6 md:p-8 rounded-3xl shadow-xl max-w-2xl w-full text-center flex-grow-0"
       >
         <h1 class="text-3xl md:text-4xl font-extrabold mb-6 text-pink-700">
           Happy Birthday, my baby! 🥰
